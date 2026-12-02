@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVT Bot Test</title>
+<style>
+  :root {
+    --bg: #efeae2; --panel: #ffffff; --header: #075e54; --header-text: #ffffff;
+    --me: #d9fdd3; --bot: #ffffff; --text: #111b21; --muted: #667781;
+    --accent: #00a884; --border: #d1d7db; --note: #fff7d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b141a; --panel: #111b21; --header: #202c33; --header-text: #e9edef;
+      --me: #005c4b; --bot: #202c33; --text: #e9edef; --muted: #8696a0;
+      --accent: #00a884; --border: #2a3942; --note: #2b2a1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .app { max-width: 760px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; background: var(--bg); }
+  header { background: var(--header); color: var(--header-text); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  header .title { flex: 1; min-width: 0; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header p { font-size: 12px; margin: 2px 0 0; opacity: .8; }
+  header button { background: transparent; color: var(--header-text); border: 1px solid currentColor; border-radius: 16px; padding: 6px 12px; font-size: 13px; cursor: pointer; opacity: .9; }
+  .banner { background: var(--note); color: var(--text); font-size: 12.5px; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  #log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 82%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; box-shadow: 0 1px 0.5px rgba(0,0,0,.13); }
+  .me { align-self: flex-end; background: var(--me); border-top-right-radius: 2px; }
+  .bot { align-self: flex-start; background: var(--bot); border-top-left-radius: 2px; }
+  .bot a { color: var(--accent); }
+  .meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .error { align-self: center; background: #fde2e1; color: #8a1c1c; font-size: 13px; padding: 8px 12px; border-radius: 8px; max-width: 92%; }
+  .typing { align-self: flex-start; color: var(--muted); font-size: 13px; font-style: italic; padding: 4px 8px; }
+  form { display: flex; gap: 8px; padding: 10px 16px 14px; background: var(--panel); border-top: 1px solid var(--border); }
+  textarea { flex: 1; resize: none; border: 1px solid var(--border); border-radius: 20px; padding: 10px 14px; font: inherit; background: var(--bg); color: var(--text); max-height: 120px; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  form button { background: var(--accent); color: #fff; border: 0; border-radius: 20px; padding: 0 18px; font-weight: 600; cursor: pointer; }
+  form button:disabled { opacity: .5; cursor: default; }
+  .empty { align-self: center; color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; max-width: 420px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">
+      <h1>Herbal Hills PVT Bot &middot; Test chat</h1>
+      <p id="sub">You are the customer. The bot remembers the last 15 messages.</p>
+    </div>
+    <button id="reset" type="button" title="Clear memory and start a new chat">New chat</button>
+  </header>
+  <div class="banner">Test mode: no WhatsApp. Every message is treated as &ldquo;no template&rdquo;. Catalogue links are sample placeholders.</div>
+  <div id="log" aria-live="polite">
+    <div class="empty" id="empty">Type a message below as if you were a customer on WhatsApp, for example: &ldquo;Hi, I want to make my own brand of ashwagandha capsules&rdquo;.</div>
+  </div>
+  <form id="form">
+    <textarea id="input" rows="1" placeholder="Type a message" autocomplete="off" required></textarea>
+    <button id="send" type="submit">Send</button>
+  </form>
+</div>
+<script>
+  const log = document.getElementById('log');
+  const form = document.getElementById('form');
+  const input = document.getElementById('input');
+  const sendBtn = document.getElementById('send');
+  const sub = document.getElementById('sub');
+
+  function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } }
+  function newId() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, ''); }
+
+  let chatId = store('pvt_chat_id') || newId();
+  store('pvt_chat_id', chatId);
+  let password = store('pvt_test_password') || '';
+  let passwordRequired = false;
+
+  fetch('/api/config').then(r => r.json()).then(c => { passwordRequired = c.password_required; }).catch(() => {});
+
+  function headers() {
+    const h = { 'Content-Type': 'application/json' };
+    if (password) h['X-Test-Password'] = password;
+    return h;
+  }
+
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function linkify(s) { return escapeHtml(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+
+  function add(cls, text, meta) {
+    const empty = document.getElementById('empty');
+    if (empty) empty.remove();
+    const div = document.createElement('div');
+    div.className = 'msg ' + cls;
+    div.innerHTML = cls === 'bot' ? linkify(text) : escapeHtml(text);
+    if (meta) {
+      const m = document.createElement('div');
+      m.className = 'meta';
+      m.textContent = meta;
+      div.appendChild(m);
+    }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  function addError(text) {
+    const div = document.createElement('div');
+    div.className = 'error';
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function askPassword() {
+    const p = window.prompt('Enter the test password (set as APP_PASSWORD in Railway):');
+    if (p !== null) { password = p.trim(); store('pvt_test_password', password); }
+    return p !== null;
+  }
+
+  async function post(url, body) {
+    if (passwordRequired && !password && !askPassword()) throw new Error('A test password is needed.');
+    let res = await fetch(url, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+    if (res.status === 401 && askPassword()) {
+      res = await fetch(url, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail ? (typeof data.detail === 'string' ? data.detail : 'Invalid message.') : 'Server error ' + res.status);
+    return data;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    add('me', text);
+    input.value = '';
+    input.style.height = '';
+    sendBtn.disabled = true;
+    const typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.textContent = 'Bot is typing…';
+    log.appendChild(typing);
+    log.scrollTop = log.scrollHeight;
+    try {
+      const data = await post('/api/chat', { chat_id: chatId, message: text });
+      let meta = '';
+      if (data.searches && data.searches.length) {
+        meta = 'Searched: ' + data.searches.map(s => {
+          const n = (s.output.results || []).length;
+          return '"' + s.input.query + '"' + (s.input.product_format ? ' (' + s.input.product_format + ')' : '') + ' → ' + (n ? n + ' match' + (n > 1 ? 'es' : '') : 'no match');
+        }).join('; ');
+      }
+      add('bot', data.reply, meta);
+      sub.textContent = 'You are the customer. Messages in memory: ' + data.messages_in_memory + ' of 15.';
+    } catch (err) {
+      addError(err.message);
+    } finally {
+      typing.remove();
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+
+  document.getElementById('reset').addEventListener('click', async () => {
+    try { await post('/api/reset', { chat_id: chatId }); } catch (e) {}
+    chatId = newId();
+    store('pvt_chat_id', chatId);
+    log.innerHTML = '<div class="empty" id="empty">New chat started. The bot has forgotten everything from before.</div>';
+    sub.textContent = 'You are the customer. The bot remembers the last 15 messages.';
+    input.focus();
+  });
+</script>
+</body>
+</html>
