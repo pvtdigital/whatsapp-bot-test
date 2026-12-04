@@ -48,7 +48,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 | Instagram account | herbalhillscompany — user ID `17841403280275472` |
 | Facebook Page ID | `116149281767789` |
 | Business portfolio | Isha Agro Developers PVT LTD — `259049909917338` |
-| Meta app | "Herbal Hills PVT Instagram Connector" (Business). Never reuse other apps. |
+| Meta app | "HH PVT Inst Social Reports" — App ID `2191509864788542`, type Business (Meta does not allow "Instagram" in app names). Never reuse other apps. |
 | System user | `instagram-connector` (Admin) |
 | Timezone | Asia/Kolkata (IST) everywhere |
 
@@ -79,7 +79,7 @@ Optional: `GRAPH_API_VERSION` (default `v24.0`), `SUPABASE_BUCKET` (default `ig-
 
 ### Renew / replace the access token
 1. business.facebook.com → Business Settings → Users → **System users** → `instagram-connector`.
-2. **Generate new token** → app "Herbal Hills PVT Instagram Connector" → expiry **Never** →
+2. **Generate new token** → app "HH PVT Inst Social Reports" → expiry **Never** →
    tick: instagram_basic, instagram_manage_insights, instagram_content_publish,
    pages_show_list, pages_read_engagement, read_insights, business_management.
 3. Copy the token (private note only). Railway → service → **Variables** → `IG_ACCESS_TOKEN`

@@ -17,8 +17,8 @@ Cost: Instagram API free · Railway Hobby ~$5/month · Supabase free plan.
 ## Setup in plain English
 
 ### Part A — Meta app and token
-1. **developers.facebook.com** → My Apps → **Create App** → name *Herbal Hills PVT Instagram
-   Connector* → use case **Other** → type **Business** → portfolio **Isha Agro Developers PVT LTD**.
+1. **developers.facebook.com** → My Apps → **Create App** → name *HH PVT Inst Social Reports* (Meta blocks the word "Instagram" in names)
+   → use case **Other** (under "Others") → type **Business** → portfolio **Isha Agro Developers PVT LTD**.
 2. In the app, add the product **Instagram** (API setup with Facebook Login) and
    **Facebook Login for Business** if offered.
 3. **business.facebook.com** → Business Settings → Users → **System users** → **Add** →
