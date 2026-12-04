@@ -4,6 +4,15 @@ Read this first in every session. The owner (Vishal, Digital Marketing, Herbal H
 Private Label) is **non-technical**: explain in plain English, one step at a time, and
 ask for screenshots. Full original brief: `docs/PROJECT_BRIEF.md`.
 
+## How to work with the owner
+- The owner (Vishal) is non-technical.
+- After every step, explain in simple English:
+  1. What was done
+  2. Why it was done
+  3. What I need to do next (exact clicks, if any)
+- Use short tables or numbered steps, avoid technical jargon.
+- Never ask me to paste secrets (tokens, keys, passwords) in chat.
+
 ## Architecture
 
 ```

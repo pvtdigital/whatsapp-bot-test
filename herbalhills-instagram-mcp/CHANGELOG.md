@@ -2,6 +2,9 @@
 
 All dates IST.
 
+## 2026-12-04 — docs
+- CLAUDE.md: added permanent rule "How to work with the owner".
+
 ## 2026-12-04 — v0.1.0 (first build)
 - Remote MCP server (`server.py`) protected by `MCP_SECRET`, `/health` endpoint, Railway config.
 - Version 1 reporting tools: `health_check`, `get_account_monthly`, `get_media_monthly`,
