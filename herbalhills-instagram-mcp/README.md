@@ -31,8 +31,8 @@ Cost: Instagram API free · Railway Hobby ~$5/month · Supabase free plan.
 6. Test in **Graph API Explorer** with that token:
    `17841403280275472?fields=username,followers_count,media_count` → must show `herbalhillscompany`.
 
-### Part B — Supabase (PVT project)
-1. Supabase → PVT project → **SQL Editor** → **New query**.
+### Part B — Supabase (project **pvt-seo-memory**) — done 2026-12-05
+1. Supabase → project **pvt-seo-memory** → **SQL Editor** → **New query**.
 2. Paste the whole of `sql/001_ig_tables.sql` → **Run**. It only creates `ig_` tables and the
    `ig-media` bucket.
 3. Project Settings → **API**: note the *Project URL* and the *service_role* key (keep private).

@@ -7,6 +7,9 @@ All dates IST.
   Graph API Explorer — reads @herbalhillscompany (8712 followers, 302 posts).
 - Default Graph API version raised from v24.0 to v27.0 (newest shown by Meta).
 - Code moved to its own private repo Veda352/herbalhills-instagram-mcp.
+- Part B done: ran `sql/001_ig_tables.sql` in Supabase project **pvt-seo-memory** (no new project,
+  no extra cost). Created `ig_daily_snapshot`, `ig_stories`, `ig_post_queue` (row security on) and
+  public bucket `ig-media`. Existing SEO tables untouched.
 
 ## 2026-12-04 — docs
 - CLAUDE.md: added permanent rule "How to work with the owner".

@@ -52,6 +52,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 | System user | `instagram-connector` — ID `61597455980602`, role Employee (least access; upgrade to Admin only if Meta requires) |
 | System user assets | Facebook Page (full control) · app HH PVT Inst Social Reports (Manage app) · Instagram @herbalhillscompany (Content + Insights only) |
 | Code repo | GitHub **Veda352/herbalhills-instagram-mcp** (private, branch `main`) — Railway deploys from it. Claude reaches it through the "Github MCP" connector (logged in as Veda352). Older copy: pvtdigital/whatsapp-bot-test, folder `herbalhills-instagram-mcp/` (backup only). |
+| Supabase | Org "pvtdigital@herbalhills.in's Org" (Pro) → project **pvt-seo-memory** (ref `oudvchgawlvdyqnbglxv`, Tokyo). Chosen because it holds marketing/SEO reports and costs nothing extra; the two WhatsApp-bot projects are left untouched. Tables `ig_daily_snapshot`, `ig_stories`, `ig_post_queue` + bucket `ig-media` created 2026-12-05. |
 | Timezone | Asia/Kolkata (IST) everywhere |
 
 ## Railway variables (names only — values live only in Railway)
