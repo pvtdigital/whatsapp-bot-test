@@ -5,6 +5,7 @@ All dates IST.
 ## 2026-12-04 — docs
 - CLAUDE.md: added permanent rule "How to work with the owner".
 - Recorded Meta app name "HH PVT Inst Social Reports" and App ID in CLAUDE.md and README.
+- Recorded system user instagram-connector (ID, role Employee).
 
 ## 2026-12-04 — v0.1.0 (first build)
 - Remote MCP server (`server.py`) protected by `MCP_SECRET`, `/health` endpoint, Railway config.

@@ -49,7 +49,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 | Facebook Page ID | `116149281767789` |
 | Business portfolio | Isha Agro Developers PVT LTD — `259049909917338` |
 | Meta app | "HH PVT Inst Social Reports" — App ID `2191509864788542`, type Business (Meta does not allow "Instagram" in app names). Never reuse other apps. |
-| System user | `instagram-connector` (Admin) |
+| System user | `instagram-connector` — ID `61597455980602`, role Employee (least access; upgrade to Admin only if Meta requires) |
 | Timezone | Asia/Kolkata (IST) everywhere |
 
 ## Railway variables (names only — values live only in Railway)

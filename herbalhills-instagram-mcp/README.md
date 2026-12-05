@@ -22,7 +22,7 @@ Cost: Instagram API free · Railway Hobby ~$5/month · Supabase free plan.
 2. In the app, add the product **Instagram** (API setup with Facebook Login) and
    **Facebook Login for Business** if offered.
 3. **business.facebook.com** → Business Settings → Users → **System users** → **Add** →
-   name `instagram-connector`, role **Admin**.
+   name `instagram-connector`, role **Employee** (enough for this connector; safer than Admin).
 4. Select the system user → **Assign assets**: the herbalhillscompany **Facebook Page**
    (full control) and the new **app**.
 5. **Generate new token** → choose the new app → expiry **Never** → tick
