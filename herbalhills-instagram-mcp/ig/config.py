@@ -59,7 +59,7 @@ def load_settings() -> Settings:
         publishing_enabled=_bool(os.getenv("PUBLISHING_ENABLED", "false")),
         # Meta supports each Graph API version for ~2 years. Change via the
         # GRAPH_API_VERSION variable when Meta announces a deprecation.
-        graph_api_version=os.getenv("GRAPH_API_VERSION", "v24.0").strip(),
+        graph_api_version=os.getenv("GRAPH_API_VERSION", "v27.0").strip(),
         storage_bucket=os.getenv("SUPABASE_BUCKET", "ig-media").strip(),
         jobs_enabled=not _bool(os.getenv("DISABLE_JOBS", "false")),
     )

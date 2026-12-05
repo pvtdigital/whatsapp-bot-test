@@ -57,7 +57,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 
 `IG_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID`, `MCP_SECRET`, `SUPABASE_URL`,
 `SUPABASE_KEY` (service_role), `PUBLISHING_ENABLED`, `TZ`.
-Optional: `GRAPH_API_VERSION` (default `v24.0`), `SUPABASE_BUCKET` (default `ig-media`),
+Optional: `GRAPH_API_VERSION` (default `v27.0`), `SUPABASE_BUCKET` (default `ig-media`),
 `LOG_LEVEL`, `DISABLE_JOBS`.
 
 ## Safety rules (must always hold)
