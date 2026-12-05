@@ -50,6 +50,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 | Business portfolio | Isha Agro Developers PVT LTD — `259049909917338` |
 | Meta app | "HH PVT Inst Social Reports" — App ID `2191509864788542`, type Business (Meta does not allow "Instagram" in app names). Never reuse other apps. |
 | System user | `instagram-connector` — ID `61597455980602`, role Employee (least access; upgrade to Admin only if Meta requires) |
+| System user assets | Facebook Page (full control) · app HH PVT Inst Social Reports (Manage app) · Instagram @herbalhillscompany (Content + Insights only) |
 | Timezone | Asia/Kolkata (IST) everywhere |
 
 ## Railway variables (names only — values live only in Railway)
@@ -129,4 +130,8 @@ save (auto-redeploy). `health_check` shows the current state. Only Vishal decide
 - `views` replaced `impressions` and `plays` (retired by Meta in 2025).
 
 ## Roadmap (do not build until asked)
+Owner plans to use Instagram **messages** later (DMs → Zoho CRM). When that starts: Business Settings →
+Instagram profiles → @herbalhillscompany → instagram-connector → Manage → turn on **Messages** and
+**Community activity**; regenerate the token adding `instagram_manage_messages`; submit Meta app review.
+
 Facebook Page → YouTube → IG DMs/comments to Zoho CRM (needs app review) → Social Media dashboard.
