@@ -6,6 +6,7 @@ All dates IST.
 - Part A finished: system user token generated (approved by a second business admin) and tested in
   Graph API Explorer — reads @herbalhillscompany (8712 followers, 302 posts).
 - Default Graph API version raised from v24.0 to v27.0 (newest shown by Meta).
+- Code moved to its own private repo Veda352/herbalhills-instagram-mcp.
 
 ## 2026-12-04 — docs
 - CLAUDE.md: added permanent rule "How to work with the owner".

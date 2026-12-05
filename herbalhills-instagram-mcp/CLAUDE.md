@@ -51,6 +51,7 @@ claude.ai custom connector "Instagram PVT"  →  "Monthly Reports PVT" dashboard
 | Meta app | "HH PVT Inst Social Reports" — App ID `2191509864788542`, type Business (Meta does not allow "Instagram" in app names). Never reuse other apps. |
 | System user | `instagram-connector` — ID `61597455980602`, role Employee (least access; upgrade to Admin only if Meta requires) |
 | System user assets | Facebook Page (full control) · app HH PVT Inst Social Reports (Manage app) · Instagram @herbalhillscompany (Content + Insights only) |
+| Code repo | GitHub **Veda352/herbalhills-instagram-mcp** (private, branch `main`) — Railway deploys from it. Claude reaches it through the "Github MCP" connector (logged in as Veda352). Older copy: pvtdigital/whatsapp-bot-test, folder `herbalhills-instagram-mcp/` (backup only). |
 | Timezone | Asia/Kolkata (IST) everywhere |
 
 ## Railway variables (names only — values live only in Railway)
